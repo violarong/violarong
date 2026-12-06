@@ -1,8 +1,8 @@
 /**
- * 四套视觉主题的唯一注册表。
+ * 两套视觉主题的唯一注册表。
  * 组件不写颜色，只读这里的 id / 名称；真正的令牌值在 src/styles/themes.css。
  */
-export type ThemeId = 'ink' | 'navy' | 'paper' | 'graphite'
+export type ThemeId = 'ink' | 'navy'
 
 export interface ThemeMeta {
   id: ThemeId
@@ -33,22 +33,6 @@ export const THEMES: ThemeMeta[] = [
     swatch: { bg: '#0d1626', accent: '#d7a165', text: '#f2ede3' },
     colorScheme: 'dark',
     themeColor: '#0d1626',
-  },
-  {
-    id: 'paper',
-    label: '白纸',
-    hint: '白纸黑字，单一黄铜色强调，最接近纸质简历',
-    swatch: { bg: '#ffffff', accent: '#8a6234', text: '#101010' },
-    colorScheme: 'light',
-    themeColor: '#ffffff',
-  },
-  {
-    id: 'graphite',
-    label: '石墨',
-    hint: '石墨灰底 + 亮橘强调，区块靠色阶分层',
-    swatch: { bg: '#22252a', accent: '#ff7a3d', text: '#f5f3f0' },
-    colorScheme: 'dark',
-    themeColor: '#22252a',
   },
 ]
 

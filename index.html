@@ -18,7 +18,7 @@
     <script>
       ;(function () {
         try {
-          var ids = ['ink', 'navy', 'paper', 'graphite']
+          var ids = ['ink', 'navy']
           var fallback = 'ink'
           var fromUrl = new URLSearchParams(location.search).get('theme')
           var stored = null
@@ -26,8 +26,13 @@
             stored = localStorage.getItem('violarong:theme')
           } catch (e) {}
           var theme = ids.indexOf(fromUrl) >= 0 ? fromUrl : ids.indexOf(stored) >= 0 ? stored : fallback
+          if (stored && ids.indexOf(stored) < 0) {
+            try {
+              localStorage.removeItem('violarong:theme')
+            } catch (e) {}
+          }
           document.documentElement.dataset.theme = theme
-          document.documentElement.style.colorScheme = theme === 'navy' || theme === 'graphite' ? 'dark' : 'light'
+          document.documentElement.style.colorScheme = theme === 'navy' ? 'dark' : 'light'
         } catch (e) {}
       })()
     </script>

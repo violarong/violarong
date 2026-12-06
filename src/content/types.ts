@@ -64,8 +64,6 @@ export interface Profile {
   name: string
   handle: string
   role: string
-  /** 求职方向 */
-  openTo: string
   /** 首屏一句话 */
   headline: string
   /** 个人简介原文 */

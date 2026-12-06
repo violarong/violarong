@@ -412,7 +412,8 @@
 
 .contact__facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 所在地 / 状态 / GitHub 正好三项，一排三列不留空格 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-6) var(--space-8);
   margin-top: var(--space-9);
   padding-top: var(--space-7);
@@ -472,6 +473,10 @@
     grid-template-columns: 1fr;
   }
 
+  .contact__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contact__aside {
     padding: var(--space-8) 0 0;
     border-left: 0;
@@ -503,5 +508,10 @@
 
   .contact__card {
     padding: var(--space-8) var(--space-7);
+  }
+
+  .contact__facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
   }
 }

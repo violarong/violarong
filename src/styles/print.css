@@ -1,7 +1,7 @@
 /* ==========================================================================
    打印 / 导出 PDF
    --------------------------------------------------------------------------
-   一、四套主题在打印时统一回落到「白底 + 近黑字 + 灰线」的单色方案，
+   一、两套主题在打印时统一回落到「白底 + 近黑字 + 灰线」的单色方案，
        避免任何深色底、强调色大面积铺底导致的发糊或费墨。
    二、布局改成 A4 单栏，隐藏导航与交互控件，项目折叠内容全部展开。
    ========================================================================== */
@@ -12,13 +12,11 @@
 }
 
 @media print {
-  /* ---------- 单色令牌：覆盖四套主题 ---------- */
+  /* ---------- 单色令牌：覆盖两套主题 ---------- */
 
   :root,
   :root[data-theme='ink'],
-  :root[data-theme='navy'],
-  :root[data-theme='paper'],
-  :root[data-theme='graphite'] {
+  :root[data-theme='navy'] {
     --bg: #ffffff;
     --bg-image: none;
     --bg-glass: #ffffff;
@@ -107,33 +105,6 @@
     max-width: none;
     padding: 0;
     margin: 0;
-  }
-
-  /* 石墨版的分组卡片在打印时退回横线分组，内边距与其他主题对齐 */
-  [data-theme='graphite'] .timeline__item {
-    background: none;
-    border-radius: 0;
-    padding: 9pt 0;
-    margin-top: 0;
-    border-top: var(--divider);
-  }
-
-  [data-theme='graphite'] .skill {
-    background: none;
-    border-radius: 0;
-    padding: 7pt 0;
-    margin-top: 0;
-    border-top: var(--divider);
-  }
-
-  [data-theme='graphite'] .timeline__item:first-child,
-  [data-theme='graphite'] .skill:first-child,
-  [data-theme='graphite'] .skill:nth-child(2) {
-    padding-top: 0;
-  }
-
-  [data-theme='graphite'] .footer {
-    border-top: var(--divider);
   }
 
   /* ---------- 首屏 ---------- */

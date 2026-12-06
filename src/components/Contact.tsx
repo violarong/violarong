@@ -40,10 +40,6 @@ export function Contact({ onNotify }: ContactProps) {
             <dd>{profile.location}</dd>
           </div>
           <div>
-            <dt>求职方向</dt>
-            <dd>{profile.openTo}</dd>
-          </div>
-          <div>
             <dt>状态</dt>
             <dd>在职 · 开放机会</dd>
           </div>

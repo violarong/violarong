@@ -7,7 +7,7 @@ function renderNoscript() {
   return `
         <div style="max-width:720px;margin:72px auto;padding:0 24px;color:#0f1317;font-family:-apple-system,'PingFang SC','Noto Sans SC',sans-serif;line-height:1.85">
           <h1 style="font-size:30px;margin:0 0 6px;font-weight:650">${profile.name}</h1>
-          <p style="color:#6a727b;margin:0 0 20px">${profile.role} · ${profile.openTo}</p>
+          <p style="color:#6a727b;margin:0 0 20px">${profile.role}</p>
           <p style="margin:0 0 10px">本页依赖 JavaScript 展示完整简历，请启用 JavaScript，或直接联系：</p>
           <p style="margin:0 0 6px">邮箱：<a style="color:#1e3a5f" href="mailto:${profile.email}">${profile.email}</a></p>
           <p style="margin:0">GitHub：<a style="color:#1e3a5f" href="${profile.github}">${profile.github.replace(/^https?:\/\//, '')}</a></p>

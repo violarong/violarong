@@ -27,8 +27,8 @@ export function buildSiteMeta() {
     ...SITE,
     themeColor: theme.themeColor,
     colorScheme: theme.colorScheme,
-    title: `${profile.name} · ${profile.role}（${profile.openTo}）`,
-    description: `${profile.name}：${profile.role}，${profile.openTo}。${profile.summary}`,
+    title: `${profile.name} · ${profile.role}`,
+    description: `${profile.name}：${profile.role}。${profile.summary}`,
     author: profile.name,
   } as const
 }

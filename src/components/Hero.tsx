@@ -4,7 +4,6 @@ import { yearsSince } from '../lib/dates'
 
 const facts: Fact[] = [
   { label: '现在', value: profile.current },
-  { label: '求职方向', value: profile.openTo },
   { label: '研发经验', value: `${yearsSince(profile.careerStart)} 年以上` },
   { label: '所在地', value: profile.location },
 ]

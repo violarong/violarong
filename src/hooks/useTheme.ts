@@ -10,6 +10,9 @@ import {
 /**
  * 主题解析顺序：URL 的 ?theme= → localStorage 里上次选的 → 默认主题。
  * 首屏由 index.html 里的内联脚本先落一次，避免闪一帧默认色。
+ *
+ * 旧链接（?theme=paper 之类已下线的主题）会走到 DEFAULT_THEME，
+ * 生效后 useTheme 的 effect 会把 URL 与 localStorage 一起改写回当前主题。
  */
 function readInitialTheme(): ThemeId {
   if (typeof window === 'undefined') return DEFAULT_THEME
@@ -17,11 +20,22 @@ function readInitialTheme(): ThemeId {
   const fromUrl = new URL(window.location.href).searchParams.get('theme')
   if (isThemeId(fromUrl)) return fromUrl
 
+  let stored: string | null = null
   try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
-    if (isThemeId(stored)) return stored
+    stored = window.localStorage.getItem(THEME_STORAGE_KEY)
   } catch {
     // 隐私模式下 localStorage 会抛错，忽略即可
+  }
+
+  if (isThemeId(stored)) return stored
+
+  // 存的是已删除的主题：直接清掉，别留给下次
+  if (stored) {
+    try {
+      window.localStorage.removeItem(THEME_STORAGE_KEY)
+    } catch {
+      // 清不掉也不影响本次回落
+    }
   }
 
   return DEFAULT_THEME
