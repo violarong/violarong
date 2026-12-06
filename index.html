@@ -1,13 +1,33 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="ink">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- title / description / keywords / OG / noscript 兜底由 vite/site-meta-plugin.ts 在构建时注入 -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ed'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='11' fill='none' stroke='%23b64a2c' stroke-width='1.5' opacity='.45'/%3E%3Ctext x='32' y='44' font-family='Songti SC, Georgia, serif' font-size='34' font-weight='600' text-anchor='middle' fill='%2314161a'%3EZ%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Ctext x='32' y='45' font-family='Songti SC, Georgia, serif' font-size='36' font-weight='600' text-anchor='middle' fill='%231e3a5f'%3EZ%3C/text%3E%3C/svg%3E"
     />
+    <!--
+      首屏前先落一次主题，避免先渲染默认色再切换的闪烁。
+      解析顺序与 src/hooks/useTheme.ts 一致：?theme= → localStorage → 默认。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var ids = ['ink', 'navy', 'paper', 'graphite']
+          var fallback = 'ink'
+          var fromUrl = new URLSearchParams(location.search).get('theme')
+          var stored = null
+          try {
+            stored = localStorage.getItem('violarong:theme')
+          } catch (e) {}
+          var theme = ids.indexOf(fromUrl) >= 0 ? fromUrl : ids.indexOf(stored) >= 0 ? stored : fallback
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme === 'navy' || theme === 'graphite' ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

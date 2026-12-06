@@ -1,12 +1,16 @@
 import { NAV_SECTIONS } from '../content/nav'
 import { profile } from '../content/profile'
+import { ThemeSwitch } from './ThemeSwitch'
+import type { ThemeId } from '../theme/themes'
 
 interface TopBarProps {
   activeSection: string
   progress: number
+  theme: ThemeId
+  onThemeChange: (theme: ThemeId) => void
 }
 
-export function TopBar({ activeSection, progress }: TopBarProps) {
+export function TopBar({ activeSection, progress, theme, onThemeChange }: TopBarProps) {
   return (
     <header className="topbar">
       <div className="topbar__inner">
@@ -33,6 +37,8 @@ export function TopBar({ activeSection, progress }: TopBarProps) {
             ))}
           </ul>
         </nav>
+
+        <ThemeSwitch theme={theme} onChange={onThemeChange} />
 
         <button type="button" className="topbar__print" onClick={() => window.print()}>
           打印 / PDF

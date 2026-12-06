@@ -1,6 +1,9 @@
 /* ==========================================================================
-   打印 / 导出 PDF：A4 单栏，去掉导航与交互控件，项目细节全部展开。
-   浏览器「打印 → 另存为 PDF」，纸张选 A4、边距「默认」即可得到一页干净的简历。
+   打印 / 导出 PDF
+   --------------------------------------------------------------------------
+   一、四套主题在打印时统一回落到「白底 + 近黑字 + 灰线」的单色方案，
+       避免任何深色底、强调色大面积铺底导致的发糊或费墨。
+   二、布局改成 A4 单栏，隐藏导航与交互控件，项目折叠内容全部展开。
    ========================================================================== */
 
 @page {
@@ -9,13 +12,43 @@
 }
 
 @media print {
-  :root {
-    --paper: #fff;
-    --card: #fff;
-    --ink: #111;
-    --ink-2: #2c2f34;
+  /* ---------- 单色令牌：覆盖四套主题 ---------- */
+
+  :root,
+  :root[data-theme='ink'],
+  :root[data-theme='navy'],
+  :root[data-theme='paper'],
+  :root[data-theme='graphite'] {
+    --bg: #ffffff;
+    --bg-image: none;
+    --bg-glass: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f4f2;
+    --surface-glass: #ffffff;
+
+    --text: #111111;
+    --text-2: #2c2f34;
+    --text-muted: #666666;
+
     --line: #d8d2c6;
     --line-strong: #b8b0a0;
+
+    --accent: #3b3b3b;
+    --accent-hover: #3b3b3b;
+    --accent-deep: #333333;
+    --accent-soft: #f1efea;
+    --accent-text: #ffffff;
+
+    --selection-bg: #eeeeee;
+    --selection-text: #111111;
+
+    --hover-tint: transparent;
+    --hover-tint-weak: transparent;
+
+    --shadow-s: none;
+    --shadow-md: none;
+
+    --divider: 1px solid var(--line);
   }
 
   html {
@@ -23,14 +56,15 @@
   }
 
   body {
-    background: #fff !important;
-    background-image: none !important;
-    color: #111;
+    background: var(--bg);
+    background-image: none;
+    color: var(--text);
     font-size: 9.6pt;
     line-height: 1.62;
   }
 
-  /* 交互外壳全部隐藏 */
+  /* ---------- 隐藏交互外壳 ---------- */
+
   .topbar,
   .skip-link,
   .hero__actions,
@@ -41,14 +75,14 @@
     display: none !important;
   }
 
-  /* 入场动画在打印时必须已经是可见状态 */
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
 
-  /* 折叠内容全部展开 */
+  /* ---------- 折叠内容全部展开 ---------- */
+
   .project__body {
     grid-template-rows: 1fr !important;
   }
@@ -73,11 +107,38 @@
     margin: 0;
   }
 
+  /* 石墨版的分组卡片在打印时退回横线分组，内边距与其他主题对齐 */
+  [data-theme='graphite'] .timeline__item {
+    background: none;
+    border-radius: 0;
+    padding: 9pt 0;
+    margin-top: 0;
+    border-top: var(--divider);
+  }
+
+  [data-theme='graphite'] .skill {
+    background: none;
+    border-radius: 0;
+    padding: 7pt 0;
+    margin-top: 0;
+    border-top: var(--divider);
+  }
+
+  [data-theme='graphite'] .timeline__item:first-child,
+  [data-theme='graphite'] .skill:first-child,
+  [data-theme='graphite'] .skill:nth-child(2) {
+    padding-top: 0;
+  }
+
+  [data-theme='graphite'] .footer {
+    border-top: var(--divider);
+  }
+
   /* ---------- 首屏 ---------- */
 
   .hero {
     padding-bottom: 8pt;
-    border-bottom: 1.5pt solid #111;
+    border-bottom: 1.5pt solid var(--text);
     margin-bottom: 14pt;
   }
 
@@ -90,7 +151,7 @@
     border: 0;
     background: none;
     font-size: 8.4pt;
-    color: #555;
+    color: var(--text-muted);
   }
 
   .hero__eyebrow-dot {
@@ -101,7 +162,7 @@
     margin-top: 4pt;
     font-size: 25pt;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   .hero__name::after {
@@ -123,13 +184,13 @@
     max-width: none;
   }
 
-  /* 档案卡变成一行事实 */
+  /* 档案卡压成一行事实 */
   .facts {
     margin-top: 10pt;
     padding: 8pt 0 0;
     max-width: none;
     border: 0;
-    border-top: 0.5pt solid var(--line);
+    border-top: var(--divider);
     border-radius: 0;
     background: none;
     box-shadow: none;
@@ -160,7 +221,7 @@
   }
 
   .facts dt {
-    color: #666;
+    color: var(--text-muted);
   }
 
   .facts__foot {
@@ -184,10 +245,6 @@
     font-size: 7.8pt;
   }
 
-  .sec-head__rule {
-    background: var(--line);
-  }
-
   .sec-head__title {
     margin-top: 3pt;
     font-size: 13.5pt;
@@ -198,7 +255,7 @@
     margin-top: 8pt;
   }
 
-  /* ---------- 优势：两列紧凑 ---------- */
+  /* ---------- 优势 ---------- */
 
   .advantages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -208,7 +265,7 @@
   .advantage {
     padding: 8pt 10pt;
     border: 0.5pt solid var(--line);
-    border-radius: 4pt;
+    border-radius: 3pt;
     box-shadow: none;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -232,16 +289,16 @@
   .chip {
     padding: 1pt 5pt;
     font-size: 7.6pt;
-    background: #f4f1ea !important;
-    color: #4a3a33 !important;
+    background: var(--accent-soft);
+    color: var(--text-2);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .chip--tech {
     border: 0.5pt solid var(--line);
-    background: #fff !important;
-    color: #333 !important;
+    background: transparent;
+    color: var(--text-2);
   }
 
   /* ---------- 经历 ---------- */
@@ -276,7 +333,7 @@
     width: 5pt;
     height: 5pt;
     left: -3pt;
-    box-shadow: 0 0 0 2pt #fff;
+    box-shadow: 0 0 0 2pt var(--bg);
   }
 
   .timeline__company {
@@ -307,13 +364,9 @@
 
   /* ---------- 项目 ---------- */
 
-  .projects {
-    display: block;
-  }
-
   .project {
     border: 0.5pt solid var(--line);
-    border-radius: 4pt;
+    border-radius: 3pt;
     box-shadow: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -396,7 +449,7 @@
   .contact__card {
     padding: 9pt 11pt;
     border: 0.5pt solid var(--line);
-    border-radius: 4pt;
+    border-radius: 3pt;
     box-shadow: none;
   }
 
@@ -407,6 +460,7 @@
   .contact__email {
     margin: 2pt 0 8pt;
     font-size: 12pt;
+    color: var(--text);
   }
 
   .contact__facts {
@@ -414,6 +468,7 @@
     gap: 5pt 12pt;
     margin-top: 8pt;
     padding-top: 7pt;
+    border-top: var(--divider);
   }
 
   .contact__facts dt {
@@ -426,6 +481,7 @@
 
   .contact__aside {
     padding: 0 0 0 12pt;
+    border-left: var(--divider);
   }
 
   .contact__aside-title {
@@ -438,14 +494,14 @@
   .footer {
     margin-top: 14pt;
     padding-top: 6pt;
-    border-top: 0.5pt solid var(--line);
+    border-top: var(--divider);
     background: none;
   }
 
   .footer__inner {
     padding: 0;
     font-size: 7.6pt;
-    color: #777;
+    color: var(--text-muted);
   }
 
   .footer__meta span:nth-child(n + 2) {
@@ -455,10 +511,5 @@
   a {
     color: inherit;
     text-decoration: none;
-  }
-
-  .contact__email,
-  .facts__foot a {
-    color: #111;
   }
 }

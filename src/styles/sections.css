@@ -1,5 +1,6 @@
 /* ==========================================================================
    章节内部排版：章节标题、优势网格、经历时间线、项目折叠、技能、联系
+   颜色只取 themes.css 的令牌。
    ========================================================================== */
 
 /* ---------- 章节标题 ---------- */
@@ -7,15 +8,15 @@
 .sec-head__kicker {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-5);
   font-size: 11.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .sec-head__index {
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -33,20 +34,21 @@
 .sec-head__note {
   letter-spacing: 0.04em;
   text-transform: none;
-  color: var(--muted);
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .sec-head__title {
-  margin-top: 14px;
+  margin-top: var(--space-5);
+  font-family: var(--font-display);
   font-size: 30px;
   line-height: 1.3;
-  letter-spacing: -0.02em;
-  font-weight: 680;
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
 }
 
 .sec-head + * {
-  margin-top: 30px;
+  margin-top: var(--space-9);
 }
 
 /* ---------- 通用：标签与要点列表 ---------- */
@@ -54,12 +56,12 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-3);
 }
 
 .chip {
-  padding: 5px 11px;
-  border-radius: 999px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-deep);
   font-size: 12px;
@@ -70,16 +72,16 @@
 .chip--tech {
   background: transparent;
   border: 1px solid var(--line-strong);
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 .bullets li {
   position: relative;
-  padding-left: 20px;
-  margin-top: 10px;
+  padding-left: var(--space-7);
+  margin-top: var(--space-4);
   font-size: 14.5px;
   line-height: 1.85;
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 .bullets li::before {
@@ -89,7 +91,7 @@
   top: 0.78em;
   width: 10px;
   height: 1.5px;
-  border-radius: 2px;
+  border-radius: var(--radius-pill);
   background: var(--line-strong);
 }
 
@@ -102,34 +104,35 @@
 .advantages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: var(--space-6);
 }
 
 .advantage {
-  padding: 26px 26px 24px;
+  padding: var(--space-9) var(--space-9) var(--space-8);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   box-shadow: var(--shadow-s);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
 }
 
 .advantage:hover {
   transform: translateY(-2px);
   border-color: var(--line-strong);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .advantage__head {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--space-5);
 }
 
 .advantage__index {
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-deep);
   letter-spacing: 0.06em;
 }
 
@@ -140,10 +143,10 @@
 }
 
 .advantage__text {
-  margin: 12px 0 18px;
+  margin: var(--space-5) 0 var(--space-7);
   font-size: 14.5px;
   line-height: 1.88;
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 /* ---------- 工作经历 ---------- */
@@ -151,14 +154,14 @@
 .timeline__item {
   display: grid;
   grid-template-columns: 172px minmax(0, 1fr);
-  gap: 36px;
-  padding: 30px 0;
-  border-top: 1px solid var(--line);
+  gap: var(--space-11);
+  padding: var(--space-10) 0;
+  border-top: var(--divider);
 }
 
 .timeline__item:first-child {
   border-top: 0;
-  padding-top: 6px;
+  padding-top: var(--space-2);
 }
 
 .timeline__meta {
@@ -169,20 +172,20 @@
   display: block;
   font-size: 14px;
   font-weight: 620;
-  color: var(--ink);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .timeline__duration {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .timeline__body {
   position: relative;
-  padding-left: 28px;
+  padding-left: var(--space-9);
   border-left: 1px solid var(--line);
 }
 
@@ -195,7 +198,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px var(--paper);
+  box-shadow: 0 0 0 4px var(--bg);
 }
 
 .timeline__company {
@@ -205,7 +208,7 @@
 }
 
 .timeline__role {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: 13px;
   font-weight: 550;
   color: var(--accent-deep);
@@ -213,10 +216,10 @@
 }
 
 .timeline__scope {
-  margin: 10px 0 14px;
+  margin: var(--space-4) 0 var(--space-5);
   font-size: 14.5px;
   line-height: 1.85;
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 /* ---------- 重点项目 ---------- */
@@ -225,25 +228,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
 }
 
 .projects__hint {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .project {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
 }
 
 .project + .project {
-  margin-top: 10px;
+  margin-top: var(--space-4);
 }
 
 .project:hover {
@@ -252,7 +255,7 @@
 
 .project.is-open {
   border-color: var(--line-strong);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .project__heading {
@@ -266,23 +269,23 @@
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 18px;
-  padding: 18px 22px;
+  gap: var(--space-7);
+  padding: var(--space-8) var(--space-9);
   border: 0;
   background: none;
   text-align: left;
   cursor: pointer;
-  transition: background 0.16s ease;
+  transition: background var(--dur-fast) var(--ease-out);
 }
 
 .project__head:hover {
-  background: rgba(22, 24, 28, 0.025);
+  background: var(--hover-tint-weak);
 }
 
 .project__index {
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-deep);
   letter-spacing: 0.06em;
 }
 
@@ -298,28 +301,28 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 5px;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .project__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-4);
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .project__chevron {
   width: 8px;
   height: 8px;
-  border-right: 1.5px solid var(--muted);
-  border-bottom: 1.5px solid var(--muted);
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
   transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.24s ease, border-color 0.2s ease;
+  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
 }
 
 .project.is-open .project__chevron {
@@ -334,7 +337,7 @@
 .project__body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transition: grid-template-rows 0.32s var(--ease-out);
 }
 
 .project.is-open .project__body {
@@ -347,19 +350,19 @@
 }
 
 .project__content {
-  padding: 2px 22px 24px 76px;
+  padding: 2px var(--space-9) var(--space-9) 76px;
 }
 
 .project__tagline {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-6);
   font-size: 14.5px;
   line-height: 1.88;
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 .bullets--details {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
   border-top: 1px dashed var(--line-strong);
 }
 
@@ -368,25 +371,27 @@
 .skills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 48px;
+  column-gap: var(--space-12);
+  /* 石墨版的分组是卡片，不能让同一行的短卡片被拉高 */
+  align-items: start;
 }
 
 .skill {
-  padding: 22px 0 24px;
-  border-top: 1px solid var(--line);
+  padding: var(--space-7) 0 var(--space-8);
+  border-top: var(--divider);
 }
 
 .skill:first-child,
 .skill:nth-child(2) {
   border-top: 0;
-  padding-top: 4px;
+  padding-top: var(--space-1);
 }
 
 .skill__title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--space-4);
   font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.01em;
@@ -399,7 +404,7 @@
 }
 
 .skill .chips {
-  margin-top: 14px;
+  margin-top: var(--space-5);
 }
 
 /* ---------- 联系方式 ---------- */
@@ -407,68 +412,68 @@
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 20px;
+  gap: var(--space-7);
   align-items: start;
 }
 
 .contact__card {
-  padding: 30px 32px 28px;
+  padding: var(--space-10) var(--space-10) var(--space-9);
   border: 1px solid var(--line);
-  border-radius: var(--radius-l);
-  background: var(--card);
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
 }
 
 .contact__label {
   font-size: 11.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .contact__email {
   display: block;
-  margin: 8px 0 22px;
+  margin: var(--space-3) 0 var(--space-7);
+  font-family: var(--font-display);
   font-size: clamp(20px, 2.6vw, 26px);
   font-weight: 650;
   letter-spacing: -0.015em;
   line-height: 1.35;
   word-break: break-all;
-  transition: color 0.16s ease;
 }
 
 .contact__email:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .contact__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-4);
 }
 
 .contact__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 24px;
-  margin-top: 26px;
-  padding-top: 20px;
+  gap: var(--space-6) var(--space-8);
+  margin-top: var(--space-9);
+  padding-top: var(--space-7);
   border-top: 1px solid var(--line);
 }
 
 .contact__facts dt {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .contact__facts dd {
   margin-top: 3px;
   font-size: 14px;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .contact__aside {
-  padding: 26px 0 0 28px;
+  padding: var(--space-9) 0 0 var(--space-9);
   border-left: 1px solid var(--line);
 }
 
@@ -477,8 +482,8 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 14px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-5);
 }
 
 /* ---------- 章节内响应式 ---------- */
@@ -490,18 +495,18 @@
   }
 
   .skill:nth-child(2) {
-    border-top: 1px solid var(--line);
-    padding-top: 22px;
+    border-top: var(--divider);
+    padding-top: var(--space-7);
   }
 
   .timeline__item {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 24px 0;
+    gap: var(--space-5);
+    padding: var(--space-8) 0;
   }
 
   .timeline__body {
-    padding-left: 20px;
+    padding-left: var(--space-7);
   }
 
   .contact {
@@ -509,13 +514,13 @@
   }
 
   .contact__aside {
-    padding: 22px 0 0;
+    padding: var(--space-8) 0 0;
     border-left: 0;
     border-top: 1px solid var(--line);
   }
 
   .project__content {
-    padding-left: 22px;
+    padding-left: var(--space-9);
   }
 }
 
@@ -530,8 +535,8 @@
 
   .project__head {
     grid-template-columns: 1fr auto;
-    gap: 12px;
-    padding: 16px 18px;
+    gap: var(--space-5);
+    padding: var(--space-6) var(--space-7);
   }
 
   .project__index {
@@ -543,14 +548,14 @@
   }
 
   .advantages {
-    gap: 14px;
+    gap: var(--space-5);
   }
 
   .advantage {
-    padding: 22px 20px;
+    padding: var(--space-8) var(--space-7);
   }
 
   .contact__card {
-    padding: 24px 20px;
+    padding: var(--space-8) var(--space-7);
   }
 }

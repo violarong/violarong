@@ -18,6 +18,7 @@ import { durationLabel } from './lib/dates'
 import { useActiveSection } from './hooks/useActiveSection'
 import { useReveal } from './hooks/useReveal'
 import { useScrollProgress } from './hooks/useScrollProgress'
+import { useTheme } from './hooks/useTheme'
 
 /** 总研发年限由最早一段经历推导，不写死年份 */
 const EARLIEST_START = [...experiences].map((item) => item.start).sort()[0]
@@ -25,6 +26,7 @@ const EARLIEST_START = [...experiences].map((item) => item.start).sort()[0]
 export default function App() {
   const activeSection = useActiveSection(SECTION_IDS)
   const progress = useScrollProgress()
+  const { theme, setTheme } = useTheme()
 
   useReveal()
 
@@ -53,7 +55,7 @@ export default function App() {
         跳到正文
       </a>
 
-      <TopBar activeSection={activeSection} progress={progress} />
+      <TopBar activeSection={activeSection} progress={progress} theme={theme} onThemeChange={setTheme} />
 
       <main>
         <Hero />
