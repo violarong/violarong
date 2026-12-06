@@ -71,8 +71,7 @@ export interface Profile {
   /** 个人简介原文 */
   summary: string
   email: string
-  /** 简历里电话为「待补充」，填上后会自动出现在联系方式区 */
-  phone?: string
+  /** 电话不上站（隐私），内容模型里刻意没有这个字段 */
   location: string
   github: string
   /** 当前任职，展示在首屏档案卡 */

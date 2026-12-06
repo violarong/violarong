@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 公开可访问但不希望被搜索引擎收录：meta 与 public/robots.txt 两处都写 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex, nofollow" />
     <!-- title / description / keywords / OG / noscript 兜底由 vite/site-meta-plugin.ts 在构建时注入 -->
     <link
       rel="icon"

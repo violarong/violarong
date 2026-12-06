@@ -7,7 +7,7 @@
 - 🌱 也在做：可视化 IDE、代码生成、CloudUI / ui-libraries 组件体系
 - 🧭 求职方向：软件开发工程师 / Agent 开发工程师
 - 📄 简历站点：[violarong.github.io/violarong](https://violarong.github.io/violarong/)
-- ✉️ 联系我：[zxrxiaorong@gmail.com](mailto:zxrxiaorong@gmail.com)
+- ✉️ 联系我：[xiaorong_hz@163.com](mailto:xiaorong_hz@163.com)
 
 ## 这个仓库是什么
 
@@ -84,6 +84,10 @@ vite/           # 构建期注入 title / description / OG 的插件
 `https://violarong.github.io/violarong/`，因此构建时 `base` 固定为 `/violarong/`
 （由 `GITHUB_ACTIONS` 环境变量判断，本地开发仍走根路径）。
 根域名 `https://violarong.github.io` 用于博客，本仓库不涉及 CNAME 或根域配置。
+
+站点对搜索引擎是屏蔽的：`index.html` 里有 `<meta name="robots" content="noindex, nofollow">`，
+`public/robots.txt` 里 `Disallow: /`，两处都写是因为不同爬虫的取舍不一样。
+注意 robots.txt 只对遵守协议的爬虫有效，页面本身仍然是公开可访问的。
 
 ---
 
