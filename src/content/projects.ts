@@ -12,6 +12,7 @@ export const projects: Project[] = [
     role: 'Agent 编排与运行时核心开发',
     period: '2026 年',
     stack: ['TypeScript', 'Node.js', 'Koa', 'OpenCode', 'MCP', 'Skill', 'SSE', 'Playwright'],
+    brief: '基于 OpenCode 扩展 Agent Harness，做多会话编排、工具集成与发布验证。',
     tagline:
       '面向 Spec 驱动的应用开发，基于 OpenCode 扩展 Agent Harness（编排与执行环境）能力，涵盖多会话隔离、工具与 Skill 集成、状态治理、工作区恢复及发布验证，支撑 Agent 在实际研发流程中的受控执行与结果反馈。',
     details: [
@@ -47,6 +48,7 @@ export const projects: Project[] = [
     role: '模块负责人、前端核心开发',
     period: '2019.06 — 至今',
     stack: ['Vue2', 'Vue3', 'JavaScript', 'TypeScript', 'Node.js', 'Tapable'],
+    brief: '可视化 IDE：页面搭建、数据建模、代码生成与智能助手交互。',
     tagline:
       '面向企业应用开发的可视化 IDE，覆盖页面搭建、数据建模、流程配置与代码生成，支持多端、多组件体系及模板资产扩展。',
     details: [
@@ -78,6 +80,7 @@ export const projects: Project[] = [
     role: '核心开发、模块负责人',
     period: '2019.05 — 至今',
     stack: ['Vue2', 'Vue3', 'TypeScript', 'JavaScript', 'Vant', 'Element UI/Plus', 'Jest'],
+    brief: '复杂表格与元数据驱动的组件体系，从 CloudUI 演进到 ui-libraries。',
     tagline:
       '持续参与 CloudUI 开源组件库到低代码平台 ui-libraries 组件仓的演进，围绕复杂表格、组件元数据及多端适配建设可复用组件资产，承担组件能力开发与版本发布维护。',
     details: [
@@ -105,6 +108,7 @@ export const projects: Project[] = [
     role: '前端开发、后期项目负责人',
     period: '2012.04 — 2019.06，后续维护支持至 2023 年',
     stack: ['NEJ', 'Regular', 'Vue2', 'JavaScript', 'Nginx'],
+    brief: '云主机、容器、数据库、计费与日志等 20 余个模块的管理平台。',
     details: [
       {
         text: '负责产品管理员、平台管理员及基础服务平台相关研发，覆盖云主机、容器、负载均衡、数据库、计费与日志等场景；基础服务平台包含 20 余个模块，在 10 人前端团队中承担后期项目负责与迭代协调。',
@@ -123,6 +127,7 @@ export const projects: Project[] = [
     role: '项目负责人',
     period: '2015 年',
     stack: ['Node.js', 'Express', 'NEJ', 'JavaScript'],
+    brief: '接口管理平台，从架构搭建、规范制定到自动部署的完整交付。',
     details: [
       {
         text: '负责需求与交互评审、架构搭建、规范制定及进度管理；搭建 Express 服务端框架，设计前端模块、数据层与全局事件机制，实现单页路由、缓存公共方法和右键菜单。',

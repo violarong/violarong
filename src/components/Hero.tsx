@@ -9,7 +9,11 @@ const facts: Fact[] = [
   { label: '所在地', value: profile.location },
 ]
 
-export function Hero() {
+interface HeroProps {
+  onOpenPalette: () => void
+}
+
+export function Hero({ onOpenPalette }: HeroProps) {
   return (
     <section className="hero" id="top">
       <div className="hero__grid">
@@ -38,12 +42,13 @@ export function Hero() {
               写封邮件
               <span aria-hidden="true">↗</span>
             </a>
-            <a className="btn" href={profile.github} target="_blank" rel="noreferrer noopener">
-              GitHub
-              <span aria-hidden="true">↗</span>
+            <a className="btn" href="#projects">
+              看项目
+              <span aria-hidden="true">↓</span>
             </a>
-            <button type="button" className="btn btn--plain" onClick={() => window.print()}>
-              下载 PDF
+            <button type="button" className="btn btn--plain" onClick={onOpenPalette}>
+              命令面板
+              <kbd>⌘K</kbd>
             </button>
           </div>
         </div>

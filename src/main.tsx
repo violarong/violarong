@@ -4,6 +4,7 @@ import App from './App'
 import './styles/themes.css'
 import './styles/global.css'
 import './styles/sections.css'
+import './styles/overlay.css'
 import './styles/print.css'
 
 const root = document.getElementById('root')

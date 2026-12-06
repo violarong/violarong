@@ -45,7 +45,9 @@ export interface Project {
   /** 展示用时间文案，简历原文写法不统一，保持原样 */
   period: string
   stack: string[]
-  /** 项目一句话定位，收起状态也展示；简历原文没有定位句的项目留空 */
+  /** 卡片上的一句话摘要（由简历原文压缩，不新增事实） */
+  brief: string
+  /** 抽屉里的完整定位句；简历原文没有定位句的项目留空 */
   tagline?: string
   /** 展开后的细节列表 */
   details: Bullet[]

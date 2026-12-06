@@ -1,20 +1,16 @@
-import { useState } from 'react'
+import { useCallback } from 'react'
 import { profile } from '../content/profile'
+import { copyText } from '../lib/clipboard'
 
-type CopyState = 'idle' | 'done' | 'failed'
+interface ContactProps {
+  onNotify: (message: string) => void
+}
 
-export function Contact() {
-  const [copyState, setCopyState] = useState<CopyState>('idle')
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-      setCopyState('done')
-    } catch {
-      setCopyState('failed')
-    }
-    window.setTimeout(() => setCopyState('idle'), 2000)
-  }
+export function Contact({ onNotify }: ContactProps) {
+  const copyEmail = useCallback(async () => {
+    const ok = await copyText(profile.email)
+    onNotify(ok ? `已复制 ${profile.email}` : '复制失败，请手动选择邮箱')
+  }, [onNotify])
 
   return (
     <div className="contact">
@@ -34,7 +30,7 @@ export function Contact() {
             <span aria-hidden="true">↗</span>
           </a>
           <button type="button" className="btn btn--plain" onClick={copyEmail}>
-            {copyState === 'done' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制邮箱'}
+            复制邮箱
           </button>
         </div>
 
@@ -70,10 +66,6 @@ export function Contact() {
           ))}
         </ul>
       </aside>
-
-      <p className="sr-only" role="status" aria-live="polite">
-        {copyState === 'done' ? '邮箱已复制到剪贴板' : copyState === 'failed' ? '复制失败，请手动选择邮箱' : ''}
-      </p>
     </div>
   )
 }

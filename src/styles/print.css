@@ -66,12 +66,17 @@
   /* ---------- 隐藏交互外壳 ---------- */
 
   .topbar,
+  .statusbar,
   .skip-link,
   .hero__actions,
-  .projects__toolbar,
-  .project__toggle,
   .contact__actions,
-  .sr-only {
+  .sr-only,
+  .drawer,
+  .drawer-backdrop,
+  .palette-layer,
+  .menu,
+  .menu-backdrop,
+  .toast {
     display: none !important;
   }
 
@@ -81,18 +86,15 @@
     transition: none !important;
   }
 
-  /* ---------- 折叠内容全部展开 ---------- */
+  /* ---------- 打印专用内容 ---------- */
 
-  .project__body {
-    grid-template-rows: 1fr !important;
+  /* 屏幕上的项目卡片只有摘要，详情在抽屉里；打印改用 PrintProjects 的全量内容 */
+  .project-cards {
+    display: none !important;
   }
 
-  .project__body-inner {
-    overflow: visible !important;
-  }
-
-  .project__content {
-    padding-bottom: 12pt !important;
+  .print-only {
+    display: block !important;
   }
 
   .site,
@@ -362,53 +364,67 @@
     top: 0.62em;
   }
 
-  /* ---------- 项目 ---------- */
+  /* ---------- 项目（打印版全量详情） ---------- */
 
-  .project {
+  .print-projects__note {
+    display: none;
+  }
+
+  .print-project {
+    padding: 8pt 10pt;
     border: 0.5pt solid var(--line);
     border-radius: 3pt;
-    box-shadow: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .project + .project {
+  .print-project + .print-project {
     margin-top: 6pt;
   }
 
-  .project__head {
-    grid-template-columns: 16pt minmax(0, 1fr);
-    gap: 8pt;
-    padding: 7pt 9pt 4pt;
-    cursor: auto;
+  .print-project__head {
+    padding-bottom: 4pt;
+    border-bottom: 0.5pt dashed var(--line);
   }
 
-  .project__name {
-    font-size: 10.2pt;
+  .print-project__kicker {
+    font-size: 7.6pt;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
   }
 
-  .project__meta {
+  .print-project__title {
     margin-top: 2pt;
-    font-size: 8pt;
+    font-size: 10.4pt;
+    font-weight: 660;
   }
 
-  .project__content {
-    padding: 0 9pt 8pt 33pt;
+  .print-project__role {
+    font-size: 8.2pt;
+    color: var(--text-2);
   }
 
-  .project__tagline {
-    margin-bottom: 6pt;
-    font-size: 8.8pt;
+  .print-project__lead {
+    margin-top: 3pt;
+    font-size: 8.6pt;
     line-height: 1.6;
+    color: var(--text-2);
   }
 
-  .bullets--details {
-    margin-top: 6pt;
-    padding-top: 5pt;
+  .print-project__stack {
+    margin-top: 3pt;
+    font-size: 7.8pt;
+    color: var(--text-muted);
   }
 
-  .project .chips {
-    gap: 3pt;
+  .print-project__body {
+    margin-top: 4pt;
+  }
+
+  .print-project__body li {
+    margin-top: 3pt;
+    font-size: 8.6pt;
+    line-height: 1.6;
   }
 
   /* ---------- 技能 ---------- */

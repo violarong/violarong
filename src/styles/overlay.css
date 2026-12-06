@@ -1,0 +1,515 @@
+/* ==========================================================================
+   浮层：项目抽屉 / 命令面板 / 移动端菜单
+   颜色一律取 themes.css 的令牌（含 --scrim、--shadow-drawer）。
+   ========================================================================== */
+
+/* ---------- 项目抽屉 ---------- */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--scrim);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 71;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-drawer);
+  transform: translateX(101%);
+  transition: transform 0.26s var(--ease-out);
+  will-change: transform;
+  outline: none;
+}
+
+.drawer.is-open {
+  transform: none;
+}
+
+.drawer__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-8);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.drawer__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.drawer__kicker-index {
+  color: var(--accent-deep);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.drawer__kicker-sep {
+  color: var(--line-strong);
+}
+
+.drawer__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  height: 30px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.drawer__close:hover {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+}
+
+.drawer__close kbd {
+  padding: 0 4px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 10px;
+}
+
+.drawer__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-10) var(--space-11) var(--space-11);
+  scrollbar-gutter: stable;
+}
+
+.drawer__title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: var(--display-weight);
+  line-height: 1.25;
+  letter-spacing: var(--display-tracking);
+}
+
+.drawer__role {
+  margin-top: var(--space-3);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--accent-deep);
+}
+
+.drawer__lead {
+  margin-top: var(--space-6);
+  font-size: 15px;
+  line-height: 1.88;
+  color: var(--text-2);
+}
+
+.drawer__meta {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.drawer__meta > div {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: baseline;
+}
+
+.drawer__meta dt {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.drawer__meta dd {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.drawer__section {
+  margin-top: var(--space-9);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.drawer__section-title {
+  margin-bottom: var(--space-5);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.drawer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.drawer__nav-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.drawer__nav-item:hover {
+  border-color: var(--accent);
+  background: var(--hover-tint);
+}
+
+.drawer__nav-item--next {
+  text-align: right;
+}
+
+.drawer__nav-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.drawer__nav-name {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text);
+}
+
+/* ---------- 命令面板 ---------- */
+
+.palette-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(56px, 11vh, 112px) var(--gutter) var(--space-6);
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  animation: palette-fade 0.16s var(--ease-out);
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: min(70vh, 620px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: palette-in 0.18s var(--ease-out);
+}
+
+.palette__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.palette__prompt {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.palette__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.palette__input::placeholder {
+  color: var(--text-muted);
+}
+
+.palette__esc {
+  flex: none;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.palette__list {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2) 0;
+}
+
+.palette__item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.palette__item.is-active {
+  background: var(--accent-soft);
+}
+
+.palette__kind {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.palette__item.is-active .palette__kind {
+  color: var(--accent-deep);
+}
+
+.palette__label {
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__hint {
+  overflow: hidden;
+  max-width: 220px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__empty {
+  padding: var(--space-7) var(--space-5);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.palette__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.palette__foot kbd {
+  padding: 0 4px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 10px;
+}
+
+@keyframes palette-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 移动端菜单 ---------- */
+
+.menu-backdrop {
+  position: fixed;
+  inset: var(--topbar-h) 0 0;
+  z-index: 55;
+  background: var(--scrim);
+  animation: palette-fade 0.16s var(--ease-out);
+}
+
+.menu {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  right: 0;
+  z-index: 56;
+  max-height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  padding: var(--space-5) var(--gutter) var(--space-8);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: menu-in 0.2s var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu__links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.menu__links a.is-active {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.menu__link-en {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.menu__group {
+  padding: var(--space-6) var(--space-2) var(--space-2);
+}
+
+.menu__group-title {
+  margin-bottom: var(--space-4);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.menu__group .themeswitch {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.menu__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ---------- 窄屏：抽屉铺满 ---------- */
+
+@media (max-width: 720px) {
+  .drawer {
+    width: 100%;
+    border-left: 0;
+  }
+
+  .drawer__scroll {
+    padding: var(--space-8) var(--gutter) var(--space-11);
+  }
+
+  .drawer__nav {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer__nav-item--next {
+    text-align: left;
+  }
+
+  .palette-layer {
+    padding: var(--space-8) var(--gutter);
+    align-items: flex-start;
+  }
+
+  .palette {
+    max-height: calc(100vh - var(--space-11));
+  }
+
+  .palette__hint {
+    display: none;
+  }
+
+  .palette__item {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  /* 窄屏把「标签 / 值」竖排，技术栈 chips 不再被缩进挤成三行 */
+  .drawer__meta > div {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .drawer__close kbd {
+    display: none;
+  }
+}
