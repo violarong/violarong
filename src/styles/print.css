@@ -1,0 +1,464 @@
+/* ==========================================================================
+   打印 / 导出 PDF：A4 单栏，去掉导航与交互控件，项目细节全部展开。
+   浏览器「打印 → 另存为 PDF」，纸张选 A4、边距「默认」即可得到一页干净的简历。
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 13mm 14mm;
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --card: #fff;
+    --ink: #111;
+    --ink-2: #2c2f34;
+    --line: #d8d2c6;
+    --line-strong: #b8b0a0;
+  }
+
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #111;
+    font-size: 9.6pt;
+    line-height: 1.62;
+  }
+
+  /* 交互外壳全部隐藏 */
+  .topbar,
+  .skip-link,
+  .hero__actions,
+  .projects__toolbar,
+  .project__toggle,
+  .contact__actions,
+  .sr-only {
+    display: none !important;
+  }
+
+  /* 入场动画在打印时必须已经是可见状态 */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* 折叠内容全部展开 */
+  .project__body {
+    grid-template-rows: 1fr !important;
+  }
+
+  .project__body-inner {
+    overflow: visible !important;
+  }
+
+  .project__content {
+    padding-bottom: 12pt !important;
+  }
+
+  .site,
+  main {
+    display: block;
+  }
+
+  .container,
+  .hero {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ---------- 首屏 ---------- */
+
+  .hero {
+    padding-bottom: 8pt;
+    border-bottom: 1.5pt solid #111;
+    margin-bottom: 14pt;
+  }
+
+  .hero__grid {
+    display: block;
+  }
+
+  .hero__eyebrow {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 8.4pt;
+    color: #555;
+  }
+
+  .hero__eyebrow-dot {
+    display: none;
+  }
+
+  .hero__name {
+    margin-top: 4pt;
+    font-size: 25pt;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__name::after {
+    width: 36pt;
+    height: 2pt;
+    margin-top: 8pt;
+  }
+
+  .hero__role {
+    margin-top: 8pt;
+    font-size: 10.5pt;
+    max-width: none;
+  }
+
+  .hero__summary {
+    margin-top: 6pt;
+    font-size: 9.4pt;
+    line-height: 1.68;
+    max-width: none;
+  }
+
+  /* 档案卡变成一行事实 */
+  .facts {
+    margin-top: 10pt;
+    padding: 8pt 0 0;
+    max-width: none;
+    border: 0;
+    border-top: 0.5pt solid var(--line);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .facts__title {
+    display: none;
+  }
+
+  .facts dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt 18pt;
+    margin: 0;
+  }
+
+  .facts__row {
+    display: flex;
+    gap: 6pt;
+    padding: 0;
+    border: 0;
+  }
+
+  .facts dt,
+  .facts dd {
+    font-size: 8.8pt;
+    line-height: 1.5;
+  }
+
+  .facts dt {
+    color: #666;
+  }
+
+  .facts__foot {
+    display: none;
+  }
+
+  /* ---------- 章节 ---------- */
+
+  .section {
+    padding: 10pt 0 0;
+    scroll-margin-top: 0;
+    break-inside: auto;
+  }
+
+  .section:last-of-type {
+    padding-bottom: 0;
+  }
+
+  .sec-head__kicker {
+    gap: 8pt;
+    font-size: 7.8pt;
+  }
+
+  .sec-head__rule {
+    background: var(--line);
+  }
+
+  .sec-head__title {
+    margin-top: 3pt;
+    font-size: 13.5pt;
+    letter-spacing: 0;
+  }
+
+  .sec-head + * {
+    margin-top: 8pt;
+  }
+
+  /* ---------- 优势：两列紧凑 ---------- */
+
+  .advantages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8pt;
+  }
+
+  .advantage {
+    padding: 8pt 10pt;
+    border: 0.5pt solid var(--line);
+    border-radius: 4pt;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .advantage:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .advantage__title {
+    font-size: 10.4pt;
+  }
+
+  .advantage__text {
+    margin: 4pt 0 6pt;
+    font-size: 8.8pt;
+    line-height: 1.6;
+  }
+
+  .chip {
+    padding: 1pt 5pt;
+    font-size: 7.6pt;
+    background: #f4f1ea !important;
+    color: #4a3a33 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .chip--tech {
+    border: 0.5pt solid var(--line);
+    background: #fff !important;
+    color: #333 !important;
+  }
+
+  /* ---------- 经历 ---------- */
+
+  .timeline__item {
+    grid-template-columns: 92pt minmax(0, 1fr);
+    gap: 12pt;
+    padding: 9pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .timeline__item:first-child {
+    padding-top: 0;
+  }
+
+  .timeline__period {
+    font-size: 8.8pt;
+    white-space: nowrap;
+  }
+
+  .timeline__duration {
+    font-size: 8pt;
+  }
+
+  .timeline__body {
+    padding-left: 12pt;
+  }
+
+  .timeline__body::before {
+    top: 4pt;
+    width: 5pt;
+    height: 5pt;
+    left: -3pt;
+    box-shadow: 0 0 0 2pt #fff;
+  }
+
+  .timeline__company {
+    font-size: 10.4pt;
+  }
+
+  .timeline__role {
+    font-size: 8.4pt;
+  }
+
+  .timeline__scope {
+    margin: 4pt 0 6pt;
+    font-size: 8.8pt;
+    line-height: 1.6;
+  }
+
+  .bullets li {
+    margin-top: 4pt;
+    padding-left: 10pt;
+    font-size: 8.8pt;
+    line-height: 1.62;
+  }
+
+  .bullets li::before {
+    width: 5pt;
+    top: 0.62em;
+  }
+
+  /* ---------- 项目 ---------- */
+
+  .projects {
+    display: block;
+  }
+
+  .project {
+    border: 0.5pt solid var(--line);
+    border-radius: 4pt;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .project + .project {
+    margin-top: 6pt;
+  }
+
+  .project__head {
+    grid-template-columns: 16pt minmax(0, 1fr);
+    gap: 8pt;
+    padding: 7pt 9pt 4pt;
+    cursor: auto;
+  }
+
+  .project__name {
+    font-size: 10.2pt;
+  }
+
+  .project__meta {
+    margin-top: 2pt;
+    font-size: 8pt;
+  }
+
+  .project__content {
+    padding: 0 9pt 8pt 33pt;
+  }
+
+  .project__tagline {
+    margin-bottom: 6pt;
+    font-size: 8.8pt;
+    line-height: 1.6;
+  }
+
+  .bullets--details {
+    margin-top: 6pt;
+    padding-top: 5pt;
+  }
+
+  .project .chips {
+    gap: 3pt;
+  }
+
+  /* ---------- 技能 ---------- */
+
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20pt;
+  }
+
+  .skill {
+    padding: 7pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .skill:first-child,
+  .skill:nth-child(2) {
+    padding-top: 0;
+  }
+
+  .skill__title {
+    font-size: 9.4pt;
+  }
+
+  .skill .chips {
+    margin-top: 5pt;
+    gap: 3pt;
+  }
+
+  /* ---------- 联系 ---------- */
+
+  .contact {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 14pt;
+    break-inside: avoid;
+  }
+
+  .contact__card {
+    padding: 9pt 11pt;
+    border: 0.5pt solid var(--line);
+    border-radius: 4pt;
+    box-shadow: none;
+  }
+
+  .contact__label {
+    font-size: 7.8pt;
+  }
+
+  .contact__email {
+    margin: 2pt 0 8pt;
+    font-size: 12pt;
+  }
+
+  .contact__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5pt 12pt;
+    margin-top: 8pt;
+    padding-top: 7pt;
+  }
+
+  .contact__facts dt {
+    font-size: 7.8pt;
+  }
+
+  .contact__facts dd {
+    font-size: 8.8pt;
+  }
+
+  .contact__aside {
+    padding: 0 0 0 12pt;
+  }
+
+  .contact__aside-title {
+    margin-bottom: 5pt;
+    font-size: 7.8pt;
+  }
+
+  /* ---------- 页脚 ---------- */
+
+  .footer {
+    margin-top: 14pt;
+    padding-top: 6pt;
+    border-top: 0.5pt solid var(--line);
+    background: none;
+  }
+
+  .footer__inner {
+    padding: 0;
+    font-size: 7.6pt;
+    color: #777;
+  }
+
+  .footer__meta span:nth-child(n + 2) {
+    display: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact__email,
+  .facts__foot a {
+    color: #111;
+  }
+}
