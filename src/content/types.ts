@@ -1,9 +1,3 @@
-/**
- * 简历站点的内容模型。
- * 所有文案均来自本机维护的「技术型简历」Markdown 源文件，
- * 这里只做结构化搬运与断句，不新增事实、不夸大数字。
- */
-
 /** 一条经历/要点，对应简历里的 `- **小标题**：正文` */
 export interface Bullet {
   /** 简历原文里加粗的小标题，可省略 */
@@ -32,9 +26,6 @@ export interface Experience {
   start: string
   /** 结束年月 `YYYY-MM`；null 表示「至今」 */
   end: string | null
-  /** 一句话职责概述 */
-  scope: string
-  bullets: Bullet[]
 }
 
 export interface Project {
@@ -66,7 +57,7 @@ export interface Profile {
   role: string
   /** 首屏一句话 */
   headline: string
-  /** 个人简介原文 */
+  /** 站点简介 */
   summary: string
   email: string
   /** 电话不上站（隐私），内容模型里刻意没有这个字段 */

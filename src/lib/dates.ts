@@ -27,5 +27,6 @@ export function durationLabel(start: string, end: string | null, now = new Date(
 
 /** 首屏「N 年研发经验」中的 N */
 export function yearsSince(start: string, now = new Date()) {
-  return Math.max(0, now.getFullYear() - parseYearMonth(start).year)
+  const { year, month } = parseYearMonth(start)
+  return Math.max(0, now.getFullYear() - year - (now.getMonth() + 1 < month ? 1 : 0))
 }

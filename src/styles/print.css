@@ -8,7 +8,7 @@
 
 @page {
   size: A4;
-  margin: 13mm 14mm;
+  margin: 11mm 12mm;
 }
 
 @media print {
@@ -67,6 +67,10 @@
   .statusbar,
   .skip-link,
   .hero__actions,
+  .advantage .chips,
+  .advantage__index,
+  .sec-head__kicker,
+  .footer,
   .contact__actions,
   .sr-only,
   .drawer,
@@ -98,6 +102,7 @@
   .site,
   main {
     display: block;
+    padding: 0;
   }
 
   .container,
@@ -112,7 +117,7 @@
   .hero {
     padding-bottom: 8pt;
     border-bottom: 1.5pt solid var(--text);
-    margin-bottom: 14pt;
+    margin-bottom: 4pt;
   }
 
   .hero__grid {
@@ -204,7 +209,7 @@
   /* ---------- 章节 ---------- */
 
   .section {
-    padding: 10pt 0 0;
+    padding: 6pt 0 0;
     scroll-margin-top: 0;
     break-inside: auto;
   }
@@ -224,62 +229,66 @@
     letter-spacing: 0;
   }
 
+  .sec-head,
+  .print-project__head {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  #education,
+  #experience,
+  #contact,
+  .print-project__body li {
+    break-inside: avoid;
+  }
+
   .sec-head + * {
-    margin-top: 8pt;
+    margin-top: 5pt;
   }
 
   /* ---------- 优势 ---------- */
 
   .advantages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8pt;
+    display: block;
   }
 
   .advantage {
-    padding: 8pt 10pt;
-    border: 0.5pt solid var(--line);
-    border-radius: 3pt;
+    display: block;
+    padding: 2pt 0;
+    border: 0;
     box-shadow: none;
     break-inside: avoid;
-    page-break-inside: avoid;
   }
 
-  .advantage:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .advantage__title {
-    font-size: 10.4pt;
-  }
-
+  .advantage__head,
+  .advantage__title,
   .advantage__text {
-    margin: 4pt 0 6pt;
-    font-size: 8.8pt;
-    line-height: 1.6;
+    display: inline;
+    font-size: 9pt;
+    line-height: 1.45;
+    margin: 0;
   }
 
-  .chip {
-    padding: 1pt 5pt;
-    font-size: 7.6pt;
-    background: var(--accent-soft);
-    color: var(--text-2);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .chip--tech {
-    border: 0.5pt solid var(--line);
-    background: transparent;
-    color: var(--text-2);
+  .advantage__title::after {
+    content: '：';
   }
 
   /* ---------- 经历 ---------- */
 
+  .career__title {
+    font-size: 10.5pt;
+    margin-bottom: 3pt;
+  }
+
+  .career__row {
+    padding: 3pt 0;
+    font-size: 9pt;
+  }
+
   .timeline__item {
     grid-template-columns: 92pt minmax(0, 1fr);
     gap: 12pt;
-    padding: 9pt 0;
+    padding: 5pt 0;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -293,9 +302,6 @@
     white-space: nowrap;
   }
 
-  .timeline__duration {
-    font-size: 8pt;
-  }
 
   .timeline__body {
     padding-left: 12pt;
@@ -317,11 +323,6 @@
     font-size: 8.4pt;
   }
 
-  .timeline__scope {
-    margin: 4pt 0 6pt;
-    font-size: 8.8pt;
-    line-height: 1.6;
-  }
 
   .bullets li {
     margin-top: 4pt;
@@ -342,11 +343,11 @@
   }
 
   .print-project {
-    padding: 8pt 10pt;
+    padding: 5pt 7pt;
     border: 0.5pt solid var(--line);
     border-radius: 3pt;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: auto;
+    box-decoration-break: clone;
   }
 
   .print-project + .print-project {
@@ -376,9 +377,9 @@
   }
 
   .print-project__lead {
-    margin-top: 3pt;
+    margin-top: 2pt;
     font-size: 8.6pt;
-    line-height: 1.6;
+    line-height: 1.45;
     color: var(--text-2);
   }
 
@@ -393,36 +394,39 @@
   }
 
   .print-project__body li {
-    margin-top: 3pt;
+    margin-top: 2pt;
     font-size: 8.6pt;
-    line-height: 1.6;
+    line-height: 1.45;
   }
 
   /* ---------- 技能 ---------- */
 
   .skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20pt;
+    display: block;
   }
 
   .skill {
-    padding: 7pt 0;
+    display: flex;
+    gap: 8pt;
+    padding: 2pt 0;
+    border: none;
     break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .skill:first-child,
-  .skill:nth-child(2) {
-    padding-top: 0;
   }
 
   .skill__title {
-    font-size: 9.4pt;
+    flex: 0 0 82pt;
+    font-size: 8.8pt;
   }
 
   .skill .chips {
-    margin-top: 5pt;
-    gap: 3pt;
+    margin: 0;
+    gap: 0 7pt;
+  }
+
+  .skill .chip {
+    padding: 0;
+    background: none;
+    font-size: 8.4pt;
   }
 
   /* ---------- 联系 ---------- */
@@ -451,11 +455,15 @@
   }
 
   .contact__facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: block;
     gap: 5pt 12pt;
     margin-top: 8pt;
     padding-top: 7pt;
     border-top: var(--divider);
+  }
+
+  .contact__facts > div:not(:last-child) {
+    display: none;
   }
 
   .contact__facts dt {
@@ -476,27 +484,4 @@
     font-size: 7.8pt;
   }
 
-  /* ---------- 页脚 ---------- */
-
-  .footer {
-    margin-top: 14pt;
-    padding-top: 6pt;
-    border-top: var(--divider);
-    background: none;
-  }
-
-  .footer__inner {
-    padding: 0;
-    font-size: 7.6pt;
-    color: var(--text-muted);
-  }
-
-  .footer__meta span:nth-child(n + 2) {
-    display: none;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
 }

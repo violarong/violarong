@@ -4,6 +4,7 @@ export const NAV_SECTIONS = [
   { id: 'experience', label: '经历', en: 'EXPERIENCE' },
   { id: 'projects', label: '项目', en: 'PROJECTS' },
   { id: 'skills', label: '技能', en: 'SKILLS' },
+  { id: 'education', label: '教育', en: 'EDUCATION' },
   { id: 'contact', label: '联系', en: 'CONTACT' },
 ] as const
 

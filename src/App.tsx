@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Advantages } from './components/Advantages'
 import { CommandPalette } from './components/CommandPalette'
 import { Contact } from './components/Contact'
-import { Experience } from './components/Experience'
+import { Education, Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { MobileMenu } from './components/MobileMenu'
@@ -14,7 +14,6 @@ import { Skills } from './components/Skills'
 import { StatusBar } from './components/StatusBar'
 import { TopBar } from './components/TopBar'
 import { advantages } from './content/advantages'
-import { experiences } from './content/experiences'
 import { SECTION_IDS } from './content/nav'
 import { profile } from './content/profile'
 import { projectById, projects } from './content/projects'
@@ -24,11 +23,6 @@ import { useProjectRoute } from './hooks/useProjectRoute'
 import { useReveal } from './hooks/useReveal'
 import { useScrollProgress } from './hooks/useScrollProgress'
 import { useTheme } from './hooks/useTheme'
-import { durationLabel } from './lib/dates'
-
-/** 总研发年限由最早一段经历推导，不写死年份 */
-const EARLIEST_START = [...experiences].map((item) => item.start).sort()[0]
-
 const TOAST_MS = 2200
 
 export default function App() {
@@ -174,7 +168,7 @@ export default function App() {
             index="01"
             en="STRENGTHS"
             title="个人优势"
-            note={`${advantages.length} 项 · 简历原文`}
+            note={`${advantages.length} 项`}
           />
           <Advantages />
         </section>
@@ -185,7 +179,6 @@ export default function App() {
             index="02"
             en="EXPERIENCE"
             title="工作经历"
-            note={`${durationLabel(EARLIEST_START, null)} 研发经验 · ${experiences.length} 段`}
           />
           <Experience />
         </section>
@@ -213,10 +206,15 @@ export default function App() {
           <Skills />
         </section>
 
+        <section className="section container" id="education" aria-labelledby="education-title">
+          <SectionHeading id="education-title" index="05" en="EDUCATION" title="教育背景" />
+          <Education />
+        </section>
+
         <section className="section container" id="contact" aria-labelledby="contact-title">
           <SectionHeading
             id="contact-title"
-            index="05"
+            index="06"
             en="CONTACT"
             title="联系方式"
             note="在职 · 开放机会"
